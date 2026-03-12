@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Poot_Locker.Views.UserManagementPage"
+             Title="User Management"
+             BackgroundColor="#1a1a2e">
+
+    <Grid RowDefinitions="Auto,*" Padding="15">
+
+        <!-- Header -->
+        <Frame Grid.Row="0"
+               BackgroundColor="#16213e"
+               BorderColor="#0f3460"
+               CornerRadius="12"
+               Padding="15"
+               Margin="0,10"
+               HasShadow="True">
+            <HorizontalStackLayout Spacing="10">
+                <Label Text="👥"
+                       FontSize="28"
+                       VerticalOptions="Center"/>
+                <VerticalStackLayout>
+                    <Label Text="User Management"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           TextColor="White"/>
+                    <Label Text="Admin Only - Manage system users"
+                           FontSize="12"
+                           TextColor="#a0a0b0"/>
+                </VerticalStackLayout>
+            </HorizontalStackLayout>
+        </Frame>
+
+        <!-- User List -->
+        <CollectionView Grid.Row="1"
+                        x:Name="UsersCollection"
+                        SelectionMode="None">
+            <CollectionView.EmptyView>
+                <VerticalStackLayout VerticalOptions="Center"
+                                     HorizontalOptions="Center"
+                                     Spacing="10"
+                                     Padding="30">
+                    <Label Text="👤"
+                           FontSize="60"
+                           HorizontalOptions="Center"/>
+                    <Label Text="No users found"
+                           FontSize="18"
+                           TextColor="#a0a0b0"
+                           HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame BackgroundColor="#16213e"
+                           BorderColor="#0f3460"
+                           CornerRadius="15"
+                           Padding="15"
+                           Margin="0,5"
+                           HasShadow="True">
+                        <Grid ColumnDefinitions="Auto,*,Auto" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="12">
+                            <!-- Avatar -->
+                            <Frame Grid.Row="0" Grid.Column="0" Grid.RowSpan="2"
+                                   BackgroundColor="#0f3460"
+                                   CornerRadius="25"
+                                   WidthRequest="50"
+                                   HeightRequest="50"
+                                   Padding="0"
+                                   HasShadow="False"
+                                   VerticalOptions="Center">
+                                <Label Text="👤"
+                                       FontSize="24"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center"/>
+                            </Frame>
+
+                            <!-- Username -->
+                            <Label Grid.Row="0" Grid.Column="1"
+                                   Text="{Binding Username}"
+                                   FontSize="17"
+                                   FontAttributes="Bold"
+                                   TextColor="White"
+                                   VerticalOptions="End"/>
+
+                            <!-- Email -->
+                            <Label Grid.Row="1" Grid.Column="1"
+                                   Text="{Binding Email}"
+                                   FontSize="13"
+                                   TextColor="#a0a0b0"
+                                   VerticalOptions="Start"/>
+
+                            <!-- Role Badge -->
+                            <Frame Grid.Row="0" Grid.Column="2" Grid.RowSpan="2"
+                                   BackgroundColor="{Binding Role, Converter={StaticResource RoleColorConverter}}"
+                                   BorderColor="Transparent"
+                                   CornerRadius="10"
+                                   Padding="10,5"
+                                   HasShadow="False"
+                                   VerticalOptions="Center">
+                                <Label Text="{Binding Role}"
+                                       FontSize="12"
+                                       FontAttributes="Bold"
+                                       TextColor="White"/>
+                            </Frame>
+
+                            <!-- Action Buttons -->
+                            <HorizontalStackLayout Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="3"
+                                                   Spacing="8" HorizontalOptions="End"
+                                                   Margin="0,10,0,0">
+                                <Button Text="🔄 Toggle Role"
+                                        BackgroundColor="#0f3460"
+                                        TextColor="#a0a0b0"
+                                        FontSize="12"
+                                        CornerRadius="8"
+                                        HeightRequest="35"
+                                        Padding="10,0"
+                                        Clicked="OnToggleRoleClicked"
+                                        CommandParameter="{Binding .}"/>
+                                <Button Text="🗑 Delete"
+                                        BackgroundColor="#3d1f1f"
+                                        TextColor="#e94560"
+                                        FontSize="12"
+                                        CornerRadius="8"
+                                        HeightRequest="35"
+                                        Padding="10,0"
+                                        Clicked="OnDeleteUserClicked"
+                                        CommandParameter="{Binding .}"/>
+                            </HorizontalStackLayout>
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <local:RoleColorConverter x:Key="RoleColorConverter"
+                                     xmlns:local="clr-namespace:Poot_Locker.Converters"/>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+</ContentPage>

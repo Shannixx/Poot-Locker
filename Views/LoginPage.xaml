@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Poot_Locker.Views.LoginPage"
+             Title="Poot Locker - Login"
+             BackgroundColor="#1a1a2e"
+             Shell.NavBarIsVisible="False">
+
+    <Grid RowDefinitions="*,Auto,*" Padding="30">
+        <!-- Logo and Title -->
+        <VerticalStackLayout Grid.Row="0" VerticalOptions="End" Spacing="10" Padding="0,0,0,20">
+            <Label Text="🔐"
+                   FontSize="60"
+                   HorizontalOptions="Center"/>
+            <Label Text="POOT LOCKER"
+                   FontSize="32"
+                   FontAttributes="Bold"
+                   TextColor="#e94560"
+                   HorizontalOptions="Center"
+                   FontFamily="OpenSansSemibold"/>
+            <Label Text="Point of Sale System"
+                   FontSize="16"
+                   TextColor="#a0a0b0"
+                   HorizontalOptions="Center"/>
+        </VerticalStackLayout>
+
+        <!-- Login Form -->
+        <Frame Grid.Row="1"
+               BackgroundColor="#16213e"
+               BorderColor="#0f3460"
+               CornerRadius="20"
+               Padding="25"
+               HasShadow="True">
+            <VerticalStackLayout Spacing="15">
+                <Label Text="Sign In"
+                       FontSize="22"
+                       FontAttributes="Bold"
+                       TextColor="White"
+                       HorizontalOptions="Center"
+                       Margin="0,0,0,10"/>
+
+                <!-- Error Message -->
+                <Frame x:Name="ErrorFrame"
+                       BackgroundColor="#3d1f2f"
+                       BorderColor="#e94560"
+                       CornerRadius="10"
+                       Padding="10"
+                       IsVisible="False"
+                       HasShadow="False">
+                    <Label x:Name="ErrorLabel"
+                           TextColor="#e94560"
+                           FontSize="13"
+                           HorizontalOptions="Center"/>
+                </Frame>
+
+                <!-- Username -->
+                <VerticalStackLayout Spacing="5">
+                    <Label Text="Username"
+                           TextColor="#a0a0b0"
+                           FontSize="13"/>
+                    <Frame BackgroundColor="#0f3460"
+                           BorderColor="#1a4080"
+                           CornerRadius="12"
+                           Padding="5,0"
+                           HasShadow="False">
+                        <Entry x:Name="UsernameEntry"
+                               Placeholder="Enter your username"
+                               PlaceholderColor="#505070"
+                               TextColor="White"
+                               FontSize="15"
+                               Keyboard="Text"/>
+                    </Frame>
+                </VerticalStackLayout>
+
+                <!-- Password -->
+                <VerticalStackLayout Spacing="5">
+                    <Label Text="Password"
+                           TextColor="#a0a0b0"
+                           FontSize="13"/>
+                    <Frame BackgroundColor="#0f3460"
+                           BorderColor="#1a4080"
+                           CornerRadius="12"
+                           Padding="5,0"
+                           HasShadow="False">
+                        <Entry x:Name="PasswordEntry"
+                               Placeholder="Enter your password"
+                               PlaceholderColor="#505070"
+                               TextColor="White"
+                               FontSize="15"
+                               IsPassword="True"/>
+                    </Frame>
+                </VerticalStackLayout>
+
+                <!-- Login Button -->
+                <Button x:Name="LoginBtn"
+                        Text="LOG IN"
+                        BackgroundColor="#e94560"
+                        TextColor="White"
+                        FontAttributes="Bold"
+                        FontSize="16"
+                        CornerRadius="12"
+                        HeightRequest="50"
+                        Margin="0,10,0,0"
+                        Clicked="OnLoginClicked"/>
+
+                <!-- Divider -->
+                <Grid ColumnDefinitions="*,Auto,*" Margin="0,5">
+                    <BoxView Grid.Column="0" HeightRequest="1" Color="#2a2a4a" VerticalOptions="Center"/>
+                    <Label Grid.Column="1" Text="OR" TextColor="#505070" FontSize="12" Margin="10,0"/>
+                    <BoxView Grid.Column="2" HeightRequest="1" Color="#2a2a4a" VerticalOptions="Center"/>
+                </Grid>
+
+                <!-- Register Button -->
+                <Button x:Name="RegisterBtn"
+                        Text="CREATE ACCOUNT"
+                        BackgroundColor="Transparent"
+                        TextColor="#e94560"
+                        BorderColor="#e94560"
+                        BorderWidth="2"
+                        FontAttributes="Bold"
+                        FontSize="14"
+                        CornerRadius="12"
+                        HeightRequest="50"
+                        Clicked="OnRegisterClicked"/>
+            </VerticalStackLayout>
+        </Frame>
+
+        <!-- Footer -->
+        <Label Grid.Row="2"
+               Text="© 2026 Poot Locker POS"
+               TextColor="#505070"
+               FontSize="12"
+               HorizontalOptions="Center"
+               VerticalOptions="End"
+               Margin="0,0,0,20"/>
+    </Grid>
+</ContentPage>

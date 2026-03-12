@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Poot_Locker.Views.CreateView"
+             Title="Add Product"
+             BackgroundColor="#1a1a2e">
+
+    <ScrollView Padding="20">
+        <Frame BackgroundColor="#16213e"
+               BorderColor="#0f3460"
+               CornerRadius="20"
+               Padding="25"
+               HasShadow="True"
+               Margin="0,10">
+            <VerticalStackLayout Spacing="15">
+
+                <Label Text="📦 New Product"
+                       FontSize="24"
+                       FontAttributes="Bold"
+                       TextColor="White"
+                       HorizontalOptions="Center"
+                       Margin="0,0,0,10"/>
+
+                <!-- Error Message -->
+                <Frame x:Name="ErrorFrame"
+                       BackgroundColor="#3d1f2f"
+                       BorderColor="#e94560"
+                       CornerRadius="10"
+                       Padding="10"
+                       IsVisible="False"
+                       HasShadow="False">
+                    <Label x:Name="ErrorLabel"
+                           TextColor="#e94560"
+                           FontSize="13"
+                           HorizontalOptions="Center"/>
+                </Frame>
+
+                <!-- Product Name -->
+                <VerticalStackLayout Spacing="5">
+                    <Label Text="Product Name *"
+                           TextColor="#a0a0b0"
+                           FontSize="13"/>
+                    <Frame BackgroundColor="#0f3460"
+                           BorderColor="#1a4080"
+                           CornerRadius="12"
+                           Padding="5,0"
+                           HasShadow="False">
+                        <Entry x:Name="NameEntry"
+                               Placeholder="Enter product name"
+                               PlaceholderColor="#505070"
+                               TextColor="White"
+                               FontSize="15"/>
+                    </Frame>
+                </VerticalStackLayout>
+
+                <!-- Description -->
+                <VerticalStackLayout Spacing="5">
+                    <Label Text="Description"
+                           TextColor="#a0a0b0"
+                           FontSize="13"/>
+                    <Frame BackgroundColor="#0f3460"
+                           BorderColor="#1a4080"
+                           CornerRadius="12"
+                           Padding="5,0"
+                           HasShadow="False">
+                        <Editor x:Name="DescriptionEditor"
+                                Placeholder="Enter product description"
+                                PlaceholderColor="#505070"
+                                TextColor="White"
+                                FontSize="15"
+                                HeightRequest="80"
+                                AutoSize="TextChanges"/>
+                    </Frame>
+                </VerticalStackLayout>
+
+                <!-- Price -->
+                <VerticalStackLayout Spacing="5">
+                    <Label Text="Price (₱) *"
+                           TextColor="#a0a0b0"
+                           FontSize="13"/>
+                    <Frame BackgroundColor="#0f3460"
+                           BorderColor="#1a4080"
+                           CornerRadius="12"
+                           Padding="5,0"
+                           HasShadow="False">
+                        <Entry x:Name="PriceEntry"
+                               Placeholder="0.00"
+                               PlaceholderColor="#505070"
+                               TextColor="White"
+                               FontSize="15"
+                               Keyboard="Numeric"/>
+                    </Frame>
+                </VerticalStackLayout>
+
+                <!-- Quantity -->
+                <VerticalStackLayout Spacing="5">
+                    <Label Text="Quantity *"
+                           TextColor="#a0a0b0"
+                           FontSize="13"/>
+                    <Frame BackgroundColor="#0f3460"
+                           BorderColor="#1a4080"
+                           CornerRadius="12"
+                           Padding="5,0"
+                           HasShadow="False">
+                        <Entry x:Name="QuantityEntry"
+                               Placeholder="0"
+                               PlaceholderColor="#505070"
+                               TextColor="White"
+                               FontSize="15"
+                               Keyboard="Numeric"/>
+                    </Frame>
+                </VerticalStackLayout>
+
+                <!-- Category -->
+                <VerticalStackLayout Spacing="5">
+                    <Label Text="Category *"
+                           TextColor="#a0a0b0"
+                           FontSize="13"/>
+                    <Frame BackgroundColor="#0f3460"
+                           BorderColor="#1a4080"
+                           CornerRadius="12"
+                           Padding="5,0"
+                           HasShadow="False">
+                        <Picker x:Name="CategoryPicker"
+                                Title="Select a category"
+                                TitleColor="#505070"
+                                TextColor="White"
+                                FontSize="15">
+                            <Picker.ItemsSource>
+                                <x:Array Type="{x:Type x:String}">
+                                    <x:String>Footwear</x:String>
+                                    <x:String>Apparel</x:String>
+                                    <x:String>Accessories</x:String>
+                                    <x:String>Sports</x:String>
+                                    <x:String>Electronics</x:String>
+                                    <x:String>Other</x:String>
+                                </x:Array>
+                            </Picker.ItemsSource>
+                        </Picker>
+                    </Frame>
+                </VerticalStackLayout>
+
+                <!-- Save Button -->
+                <Button x:Name="SaveBtn"
+                        Text="💾 SAVE PRODUCT"
+                        BackgroundColor="#e94560"
+                        TextColor="White"
+                        FontAttributes="Bold"
+                        FontSize="16"
+                        CornerRadius="12"
+                        HeightRequest="50"
+                        Margin="0,15,0,0"
+                        Clicked="OnSaveClicked"/>
+
+                <!-- Cancel Button -->
+                <Button Text="Cancel"
+                        BackgroundColor="Transparent"
+                        TextColor="#a0a0b0"
+                        FontSize="14"
+                        Clicked="OnCancelClicked"/>
+            </VerticalStackLayout>
+        </Frame>
+    </ScrollView>
+</ContentPage>

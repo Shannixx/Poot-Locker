@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Poot_Locker.Views.MainView"
+             Title="Products"
+             BackgroundColor="#1a1a2e">
+
+    <Grid RowDefinitions="Auto,Auto,*,Auto" Padding="15">
+
+        <!-- Search Bar -->
+        <Frame Grid.Row="0"
+               BackgroundColor="#16213e"
+               BorderColor="#0f3460"
+               CornerRadius="12"
+               Padding="5,0"
+               Margin="0,10"
+               HasShadow="False">
+            <SearchBar x:Name="SearchBar"
+                       Placeholder="Search products..."
+                       PlaceholderColor="#505070"
+                       TextColor="White"
+                       CancelButtonColor="#e94560"
+                       TextChanged="OnSearchTextChanged"/>
+        </Frame>
+
+        <!-- Show Deleted Toggle (Admin Only) -->
+        <HorizontalStackLayout Grid.Row="1"
+                               x:Name="ShowDeletedToggle"
+                               Spacing="10"
+                               Margin="5,0,5,10"
+                               IsVisible="False">
+            <Switch x:Name="ShowDeletedSwitch"
+                    OnColor="#e94560"
+                    ThumbColor="#a0a0b0"
+                    Toggled="OnShowDeletedToggled"/>
+            <Label Text="Show Deleted Items"
+                   TextColor="#a0a0b0"
+                   FontSize="14"
+                   VerticalOptions="Center"/>
+        </HorizontalStackLayout>
+
+        <!-- Product List -->
+        <CollectionView Grid.Row="2"
+                        x:Name="ProductsCollection"
+                        SelectionMode="None">
+            <CollectionView.EmptyView>
+                <VerticalStackLayout VerticalOptions="Center"
+                                     HorizontalOptions="Center"
+                                     Spacing="10"
+                                     Padding="30">
+                    <Label Text="📦"
+                           FontSize="60"
+                           HorizontalOptions="Center"/>
+                    <Label Text="No products found"
+                           FontSize="18"
+                           TextColor="#a0a0b0"
+                           HorizontalOptions="Center"/>
+                    <Label Text="Tap the + button to add your first product"
+                           FontSize="13"
+                           TextColor="#505070"
+                           HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame BackgroundColor="{Binding IsDeleted, Converter={StaticResource DeletedColorConverter}}"
+                           BorderColor="#0f3460"
+                           CornerRadius="15"
+                           Padding="15"
+                           Margin="0,5"
+                           HasShadow="True">
+                        <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto">
+                            <!-- Product Name -->
+                            <Label Grid.Row="0" Grid.Column="0"
+                                   Text="{Binding Name}"
+                                   FontSize="17"
+                                   FontAttributes="Bold"
+                                   TextColor="White"
+                                   LineBreakMode="TailTruncation"/>
+
+                            <!-- Category Badge -->
+                            <Frame Grid.Row="0" Grid.Column="1"
+                                   BackgroundColor="#0f3460"
+                                   BorderColor="Transparent"
+                                   CornerRadius="8"
+                                   Padding="8,4"
+                                   HasShadow="False"
+                                   VerticalOptions="Center">
+                                <Label Text="{Binding Category}"
+                                       FontSize="11"
+                                       TextColor="#a0a0b0"/>
+                            </Frame>
+
+                            <!-- Price & Quantity -->
+                            <HorizontalStackLayout Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2"
+                                                   Spacing="20" Margin="0,8,0,5">
+                                <Label TextColor="#4caf50" FontSize="16" FontAttributes="Bold">
+                                    <Label.FormattedText>
+                                        <FormattedString>
+                                            <Span Text="₱ " FontSize="12" TextColor="#4caf50"/>
+                                            <Span Text="{Binding Price, StringFormat='{0:N2}'}" TextColor="#4caf50"/>
+                                        </FormattedString>
+                                    </Label.FormattedText>
+                                </Label>
+                                <Label TextColor="#a0a0b0" FontSize="14">
+                                    <Label.FormattedText>
+                                        <FormattedString>
+                                            <Span Text="Qty: " TextColor="#707090"/>
+                                            <Span Text="{Binding Quantity}" TextColor="#a0a0b0"/>
+                                        </FormattedString>
+                                    </Label.FormattedText>
+                                </Label>
+                            </HorizontalStackLayout>
+
+                            <!-- Action Buttons -->
+                            <HorizontalStackLayout Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2"
+                                                   Spacing="8" HorizontalOptions="End">
+                                <Button Text="✏️ Edit"
+                                        BackgroundColor="#0f3460"
+                                        TextColor="#a0a0b0"
+                                        FontSize="12"
+                                        CornerRadius="8"
+                                        HeightRequest="35"
+                                        Padding="10,0"
+                                        Clicked="OnEditClicked"
+                                        CommandParameter="{Binding .}"/>
+                                <Button Text="🗑 Soft Delete"
+                                        BackgroundColor="#3d2f1f"
+                                        TextColor="#ff9800"
+                                        FontSize="12"
+                                        CornerRadius="8"
+                                        HeightRequest="35"
+                                        Padding="10,0"
+                                        Clicked="OnSoftDeleteClicked"
+                                        CommandParameter="{Binding .}"
+                                        x:Name="_softDeleteBtn"/>
+                                <Button Text="🔄 Restore"
+                                        BackgroundColor="#1f3d2f"
+                                        TextColor="#4caf50"
+                                        FontSize="12"
+                                        CornerRadius="8"
+                                        HeightRequest="35"
+                                        Padding="10,0"
+                                        Clicked="OnRestoreClicked"
+                                        CommandParameter="{Binding .}"
+                                        IsVisible="{Binding IsDeleted}"/>
+                                <Button Text="❌ Hard Delete"
+                                        BackgroundColor="#3d1f1f"
+                                        TextColor="#e94560"
+                                        FontSize="12"
+                                        CornerRadius="8"
+                                        HeightRequest="35"
+                                        Padding="10,0"
+                                        Clicked="OnHardDeleteClicked"
+                                        CommandParameter="{Binding .}"/>
+                            </HorizontalStackLayout>
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <!-- Add Product FAB -->
+        <Button Grid.Row="3"
+                Text="＋ Add Product"
+                BackgroundColor="#e94560"
+                TextColor="White"
+                FontAttributes="Bold"
+                FontSize="16"
+                CornerRadius="15"
+                HeightRequest="55"
+                Margin="0,10"
+                Clicked="OnAddProductClicked"/>
+    </Grid>
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <local:DeletedColorConverter x:Key="DeletedColorConverter"
+                                        xmlns:local="clr-namespace:Poot_Locker.Converters"/>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+</ContentPage>

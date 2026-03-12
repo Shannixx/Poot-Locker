@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Poot_Locker.Views.RegisterPage"
+             Title="Create Account"
+             BackgroundColor="#1a1a2e">
+
+    <Grid RowDefinitions="Auto,*,Auto" Padding="30">
+        <!-- Header -->
+        <VerticalStackLayout Grid.Row="0" Spacing="5" Padding="0,20,0,20">
+            <Label Text="📝"
+                   FontSize="50"
+                   HorizontalOptions="Center"/>
+            <Label Text="Create Account"
+                   FontSize="28"
+                   FontAttributes="Bold"
+                   TextColor="White"
+                   HorizontalOptions="Center"/>
+            <Label Text="Join Poot Locker POS"
+                   FontSize="14"
+                   TextColor="#a0a0b0"
+                   HorizontalOptions="Center"/>
+        </VerticalStackLayout>
+
+        <!-- Form -->
+        <ScrollView Grid.Row="1">
+            <Frame BackgroundColor="#16213e"
+                   BorderColor="#0f3460"
+                   CornerRadius="20"
+                   Padding="25"
+                   HasShadow="True"
+                   Margin="0,0,0,10">
+                <VerticalStackLayout Spacing="15">
+
+                    <!-- Success Message -->
+                    <Frame x:Name="SuccessFrame"
+                           BackgroundColor="#1f3d2f"
+                           BorderColor="#4caf50"
+                           CornerRadius="10"
+                           Padding="10"
+                           IsVisible="False"
+                           HasShadow="False">
+                        <Label x:Name="SuccessLabel"
+                               TextColor="#4caf50"
+                               FontSize="13"
+                               HorizontalOptions="Center"/>
+                    </Frame>
+
+                    <!-- Error Message -->
+                    <Frame x:Name="ErrorFrame"
+                           BackgroundColor="#3d1f2f"
+                           BorderColor="#e94560"
+                           CornerRadius="10"
+                           Padding="10"
+                           IsVisible="False"
+                           HasShadow="False">
+                        <Label x:Name="ErrorLabel"
+                               TextColor="#e94560"
+                               FontSize="13"
+                               HorizontalOptions="Center"/>
+                    </Frame>
+
+                    <!-- Username -->
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Username"
+                               TextColor="#a0a0b0"
+                               FontSize="13"/>
+                        <Frame BackgroundColor="#0f3460"
+                               BorderColor="#1a4080"
+                               CornerRadius="12"
+                               Padding="5,0"
+                               HasShadow="False">
+                            <Entry x:Name="UsernameEntry"
+                                   Placeholder="Choose a username (min 3 chars)"
+                                   PlaceholderColor="#505070"
+                                   TextColor="White"
+                                   FontSize="15"
+                                   Keyboard="Text"/>
+                        </Frame>
+                    </VerticalStackLayout>
+
+                    <!-- Email -->
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Email"
+                               TextColor="#a0a0b0"
+                               FontSize="13"/>
+                        <Frame BackgroundColor="#0f3460"
+                               BorderColor="#1a4080"
+                               CornerRadius="12"
+                               Padding="5,0"
+                               HasShadow="False">
+                            <Entry x:Name="EmailEntry"
+                                   Placeholder="Enter your email address"
+                                   PlaceholderColor="#505070"
+                                   TextColor="White"
+                                   FontSize="15"
+                                   Keyboard="Email"/>
+                        </Frame>
+                    </VerticalStackLayout>
+
+                    <!-- Password -->
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Password"
+                               TextColor="#a0a0b0"
+                               FontSize="13"/>
+                        <Frame BackgroundColor="#0f3460"
+                               BorderColor="#1a4080"
+                               CornerRadius="12"
+                               Padding="5,0"
+                               HasShadow="False">
+                            <Entry x:Name="PasswordEntry"
+                                   Placeholder="Min 6 characters"
+                                   PlaceholderColor="#505070"
+                                   TextColor="White"
+                                   FontSize="15"
+                                   IsPassword="True"/>
+                        </Frame>
+                    </VerticalStackLayout>
+
+                    <!-- Confirm Password -->
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Confirm Password"
+                               TextColor="#a0a0b0"
+                               FontSize="13"/>
+                        <Frame BackgroundColor="#0f3460"
+                               BorderColor="#1a4080"
+                               CornerRadius="12"
+                               Padding="5,0"
+                               HasShadow="False">
+                            <Entry x:Name="ConfirmPasswordEntry"
+                                   Placeholder="Re-enter your password"
+                                   PlaceholderColor="#505070"
+                                   TextColor="White"
+                                   FontSize="15"
+                                   IsPassword="True"/>
+                        </Frame>
+                    </VerticalStackLayout>
+
+                    <!-- Register Button -->
+                    <Button x:Name="RegisterBtn"
+                            Text="REGISTER"
+                            BackgroundColor="#e94560"
+                            TextColor="White"
+                            FontAttributes="Bold"
+                            FontSize="16"
+                            CornerRadius="12"
+                            HeightRequest="50"
+                            Margin="0,10,0,0"
+                            Clicked="OnRegisterClicked"/>
+
+                    <!-- Back to Login -->
+                    <Button Text="← Back to Login"
+                            BackgroundColor="Transparent"
+                            TextColor="#a0a0b0"
+                            FontSize="14"
+                            Clicked="OnBackToLoginClicked"/>
+                </VerticalStackLayout>
+            </Frame>
+        </ScrollView>
+    </Grid>
+</ContentPage>

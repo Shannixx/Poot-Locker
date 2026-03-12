@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="Poot_Locker.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:Poot_Locker.Views"
+    Shell.FlyoutBehavior="Flyout"
+    FlyoutBackgroundColor="#16213e"
+    Title="Poot Locker">
+
+    <!-- Flyout Header -->
+    <Shell.FlyoutHeader>
+        <Grid BackgroundColor="#1a1a2e" HeightRequest="150" Padding="20">
+            <VerticalStackLayout VerticalOptions="Center" Spacing="5">
+                <Label Text="🔐 POOT LOCKER"
+                       FontSize="22"
+                       FontAttributes="Bold"
+                       TextColor="#e94560"/>
+                <Label x:Name="UserInfoLabel"
+                       Text="POS System"
+                       FontSize="13"
+                       TextColor="#a0a0b0"/>
+            </VerticalStackLayout>
+        </Grid>
+    </Shell.FlyoutHeader>
+
+    <!-- Products Tab -->
+    <FlyoutItem Title="📦 Products" Route="MainView">
+        <ShellContent ContentTemplate="{DataTemplate views:MainView}" Route="MainViewPage"/>
+    </FlyoutItem>
+
+    <!-- User Management Tab (Admin Only) -->
+    <FlyoutItem x:Name="UserManagementFlyout" Title="👥 User Management" Route="UserManagement">
+        <ShellContent ContentTemplate="{DataTemplate views:UserManagementPage}" Route="UserManagementPage"/>
+    </FlyoutItem>
+
+    <!-- Logout -->
+    <MenuItem Text="🚪 Logout"
+              Clicked="OnLogoutClicked"/>
+
+</Shell>
